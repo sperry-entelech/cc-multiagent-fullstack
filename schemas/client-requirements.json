@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client Requirements Schema",
+  "description": "Structured output from Phase 1: Discovery Analysis",
+  "type": "object",
+  "properties": {
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "business_type": {"type": "string"},
+        "industry": {"type": "string"},
+        "size": {"type": "string", "enum": ["startup", "small", "medium", "enterprise"]},
+        "current_platforms": {"type": "array", "items": {"type": "string"}},
+        "current_tech_stack": {"type": "array", "items": {"type": "string"}},
+        "pain_points": {"type": "array", "items": {"type": "string"}},
+        "automation_scope": {
+          "type": "object",
+          "properties": {
+            "lead_generation": {"type": "boolean"},
+            "lead_nurturing": {"type": "boolean"},
+            "customer_management": {"type": "boolean"},
+            "analytics_reporting": {"type": "boolean"},
+            "workflow_automation": {"type": "boolean"}
+          }
+        }
+      },
+      "required": ["name", "business_type", "industry"]
+    },
+    "technical_requirements": {
+      "type": "object",
+      "properties": {
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "platform": {"type": "string"},
+              "purpose": {"type": "string"},
+              "data_flow": {"type": "string", "enum": ["inbound", "outbound", "bidirectional"]},
+              "frequency": {"type": "string", "enum": ["real-time", "hourly", "daily", "weekly"]}
+            }
+          }
+        },
+        "data_flows": {"type": "array", "items": {"type": "string"}},
+        "user_access": {
+          "type": "object",
+          "properties": {
+            "roles": {"type": "array", "items": {"type": "string"}},
+            "permissions": {"type": "object"}
+          }
+        },
+        "security_needs": {"type": "array", "items": {"type": "string"}},
+        "performance_requirements": {
+          "type": "object",
+          "properties": {
+            "expected_users": {"type": "number"},
+            "peak_concurrent_users": {"type": "number"},
+            "data_volume": {"type": "string"},
+            "response_time": {"type": "string"}
+          }
+        }
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "properties": {
+        "provided_apis": {
+          "type": "object",
+          "patternProperties": {
+            ".*": {"type": "string"}
+          }
+        },
+        "new_signups_needed": {"type": "array", "items": {"type": "string"}},
+        "hosting_preferences": {
+          "type": "object",
+          "properties": {
+            "frontend": {"type": "string"},
+            "backend": {"type": "string"},
+            "database": {"type": "string"}
+          }
+        }
+      }
+    },
+    "success_metrics": {
+      "type": "object",
+      "properties": {
+        "timeline": {"type": "string"},
+        "budget": {"type": "string"},
+        "key_metrics": {"type": "array", "items": {"type": "string"}},
+        "success_criteria": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "required": ["client", "technical_requirements", "credentials"]
+}
